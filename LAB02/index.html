@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    
+    <div class="flex flex-col bg-slate-100 w-96 h-auto  p-3 m-auto border-2 border-black justify-center ">
+        <div class="">
+            <div class="flex justify-center text-lg font-semibold pt-5">About</div>
+            <div class="flex justify-center text-sm font-normal text-gray-900 pb-3 pt-3">The Evolution and Future of Modern Technology</div>
+        </div>
+        <div class=" flex-grow p-1 flex justify-center">
+            <img src=".\tech.jpg" alt="" class="w-72 h-72  ">
+        </div>
+        <div id="tabWrapper" class="">
+            <div class="flex justify-evenly pt-2 text-gray-600 w-auto h-10">
+                <button  class="tab-btn px-4 hover:text-blue-500 flex-grow bg-white " onclick="openTab(event,'tab1')">History</button>
+                <button class="tab-btn hover:text-blue-500 flex-grow bg-slate-300 " onclick="openTab(event,'tab2')">Vision</button>
+                <button class="tab-btn hover:text-blue-500 flex-grow bg-slate-300" onclick="openTab(event,'tab3')">Goal</button>
+            </div>
+            <!-- tab contents -->
+             <div class="text-left text-sm  w-auto h-auto">
+                <div id="tab1" class="tab-content p-4 bg-white">
+                    <h2 class="pb-3 font-semibold">History</h2>
+                    <p class="text-slate-600">Technology started from basic tools created by early humans to solve simple problems. Over time, electricity, telephones, computers, and the internet pushed society into new eras. Each breakthrough made life more efficient and shaped how people communicate, work, and learn. Today’s digital world is the result of centuries of steady innovation.</p>
+                </div>
+                <div id="tab2" class="tab-content p-4  hidden">
+                    <h2 class="pb-3 font-semibold ">Vision</h2>
+                    <p class="text-slate-600">The vision of modern technology is to create a future where systems are smarter, more connected, and accessible to everyone. It aims to make daily life easier, support global communication, and encourage creativity and innovation. Overall, the vision focuses on building a world where technology enhances human potential and improves overall quality of life.</p>
+                </div>
+                <div id="tab3" class="tab-content p-4 hidden">
+                    <h2 class="p-3 font-semibold">Goal</h2>
+                    <p class="text-slate-600">The goals of technology include improving productivity, providing faster access to information, and developing tools that solve real-life problems. It also aims to support education, strengthen global connections, and create sustainable solutions to help the environment. These goals guide the development of technologies that make life safer, easier, and more efficient.</p>
+                </div>
+             </div>
+        </div>
+    </div>
+    <script>
+        function openTab(event,tabName){
+            // hide all content
+            document.querySelectorAll('.tab-content').forEach(tab=>{tab.classList.add('hidden','bg-white');
+            
+            });
+            //remove actice state from all button
+            document.querySelectorAll('.tab-btn').forEach(btn=>{
+                btn.classList.remove('border-blue-500','text-blue-500','bg-white');
+                btn.classList.add('bg-slate-300')
+            }); 
+            //show selected content
+            document.getElementById(tabName).classList.remove('hidden');
+            //activate clicked button
+            event.currentTarget.classList.remove('bg-slate-300');
+            event.currentTarget.classList.add('border-blue-500','text-blue-500','bg-white');
+        }
+    </script>
+</body>
+</html>
